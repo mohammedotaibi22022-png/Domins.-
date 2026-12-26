@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DomainSouq | سوق الدومينات</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9fb0c8;--blue:#63a6ff;--green:#39c98a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:#071426;font-weight:700}
+button.secondary{background:#243650;color:var(--text);border:1px solid var(--line)}button.danger{background:#542b38;color:#ffdce1}
+a{color:var(--blue)}.wrap{max-width:1120px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 20px}
+.brand{font-size:23px;font-weight:900;letter-spacing:.2px}.brand span{color:var(--blue)}.nav{display:flex;gap:8px;flex-wrap:wrap}
+.hero{padding:30px 22px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 10% 10%,#1e4168 0,transparent 38%),var(--panel);margin-bottom:18px}
+h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px}.muted{color:var(--muted)}.search{display:flex;gap:8px;margin-top:20px}.search input{flex:1}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0c1728;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px}
+.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.domain{font-size:20px;font-weight:850;overflow-wrap:anywhere}.price{font-size:23px;color:var(--green);font-weight:850;margin:9px 0}.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:4px 9px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.section{margin:24px 0}.section h2{font-size:20px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field{margin-bottom:12px}.hidden{display:none!important}.notice{padding:12px;border-radius:12px;background:#172a43;border:1px solid #294667;color:#cfe4ff;margin:12px 0}.error{background:#3b2029;border-color:#673441;color:#ffdce1}.success{background:#15372e;border-color:#23664e;color:#d2ffed}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--blue);color:#071426}.footer{padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:5}.modal .box{width:min(520px,100%);max-height:90vh;overflow:auto}
+small{color:var(--muted)}.ltr{direction:ltr;text-align:left}
+@media(max-width:560px){.wrap{padding:13px}.search{flex-direction:column}.top{align-items:flex-start}.nav{width:100%}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand">Domain<span>Souq</span></div>
+ <div class="nav">
+  <button class="secondary" id="langBtn">English</button>
+  <button class="secondary" id="loginBtn">دخول</button>
+  <button id="sellBtn">أضف دومينك</button>
+ </div>
+</header>
+<section class="hero">
+ <span class="tag" data-ar="سوق أسماء النطاقات" data-en="Domain name marketplace">سوق أسماء النطاقات</span>
+ <h1 data-ar="اعثر على اسم نطاقك القادم" data-en="Find your next domain name">اعثر على اسم نطاقك القادم</h1>
+ <p class="muted" data-ar="تصفح أسماء النطاقات المعروضة للبيع أو أضف نطاقك إلى السوق." data-en="Explore domains for sale or list your own domain.">تصفح أسماء النطاقات المعروضة للبيع أو أضف نطاقك إلى السوق.</p>
+ <div class="search"><input id="searchInput" placeholder="ابحث عن اسم دومين أو امتداد"><button id="searchBtn">بحث</button></div>
+</section>
+<div id="message" class="notice hidden"></div>
+<section class="section">
+ <div class="row between"><h2 data-ar="الدومينات المعروضة" data-en="Listed domains">الدومينات المعروضة</h2><select id="sort" style="width:auto"><option value="new">الأحدث</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option></select></div>
+ <div id="domainList" class="grid"></div>
+</section>
+<section id="dashboard" class="section hidden">
+ <h2 data-ar="لوحة حسابك" data-en="Your dashboard">لوحة حسابك</h2>
+ <div class="tabs"><button class="secondary active" data-tab="mine">دوميناتي</button><button class="secondary" data-tab="orders">طلباتي</button><button class="secondary" data-tab="add">إضافة دومين</button></div>
+ <div id="tabContent"></div>
+</section>
+<section class="section box">
+ <h2 data-ar="كيف يعمل DomainSouq؟" data-en="How DomainSouq works">كيف يعمل DomainSouq؟</h2>
+ <div class="grid">
+  <div><b data-ar="1. أضف الدومين" data-en="1. List a domain">1. أضف الدومين</b><p class="muted" data-ar="أدخل اسم النطاق والسعر ومعلوماته." data-en="Enter the domain name, price and details.">أدخل اسم النطاق والسعر ومعلوماته.</p></div>
+  <div><b data-ar="2. راجع الطلب" data-en="2. Review the listing">2. راجع الطلب</b><p class="muted" data-ar="تتم مراجعة الإعلان والتحقق من الملكية قبل النشر." data-en="Listings should be reviewed and ownership verified before publication.">تتم مراجعة الإعلان والتحقق من الملكية قبل النشر.</p></div>
+  <div><b data-ar="3. أكمل البيع" data-en="3. Complete the sale">3. أكمل البيع</b><p class="muted" data-ar="تتم عملية الدفع ونقل الدومين خارج النسخة التجريبية يدوياً." data-en="Payment and domain transfer are handled manually in this prototype.">تتم عملية الدفع ونقل الدومين خارج النسخة التجريبية يدوياً.</p></div>
+ </div>
+</section>
+<footer class="footer">© <span id="year"></span> DomainSouq · <span data-ar="نسخة تجريبية أولية" data-en="Early prototype">نسخة تجريبية أولية</span></footer>
+</div>
+<div id="modal" class="modal hidden"><div class="box"><div class="row between"><h2 id="modalTitle">دخول</h2><button class="secondary" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<script>
+/*
+ DomainSouq starter. Configure Supabase below to enable real accounts and database.
+ Without configuration, demo mode uses this browser's localStorage only.
+*/
+const SUPABASE_URL = ""; // Example: https://xxxx.supabase.co
+const SUPABASE_ANON_KEY = ""; // Public anon key only; NEVER paste service_role key here.
+let db = null, user = null, lang = localStorage.getItem('ds_lang') || 'ar';
+const $ = id => document.getElementById(id);
+const demoKey='domainsouq_demo_domains', userKey='domainsouq_demo_user', ordersKey='domainsouq_demo_orders';
+const sample=[
+ {id:'demo1',domain:'brightpixel.com',price:350,currency:'USD',description:'اسم مناسب لشركة تصميم وتقنية',status:'approved',seller:'DomainSouq',created_at:new Date().toISOString()},
+ {id:'demo2',domain:'sahab.net',price:120,currency:'USD',description:'اسم قصير وسهل التذكر',status:'approved',seller:'DomainSouq',created_at:new Date().toISOString()},
+ {id:'demo3',domain:'marketly.org',price:80,currency:'USD',description:'مناسب لمشروع تجاري أو مجتمعي',status:'approved',seller:'DomainSouq',created_at:new Date().toISOString()}
+];
+function getDomains(){try{return JSON.parse(localStorage.getItem(demoKey))||sample}catch{return sample}}
+function saveDomains(x){localStorage.setItem(demoKey,JSON.stringify(x))}
+function msg(t,err=false){$('message').textContent=t;$('message').className='notice '+(err?'error':'success');window.scrollTo({top:0,behavior:'smooth'})}
+function tr(ar,en){return lang==='ar'?ar:en}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);$('langBtn').textContent=lang==='ar'?'English':'العربية';$('loginBtn').textContent=user?(lang==='ar'?'حسابي':'My account'):(lang==='ar'?'دخول':'Sign in');$('sellBtn').textContent=tr('أضف دومينك','List a domain');$('searchInput').placeholder=tr('ابحث عن اسم دومين أو امتداد','Search domain or extension');$('searchBtn').textContent=tr('بحث','Search');}
+function money(p,c){return new Intl.NumberFormat(lang==='ar'?'ar':'en-US',{style:'currency',currency:c||'USD',maximumFractionDigits:0}).format(p)}
+function render(){let q=$('searchInput').value.toLowerCase().trim(),items=getDomains().filter(d=>d.status==='approved'&&d.domain.toLowerCase().includes(q));let s=$('sort').value;if(s==='low')items.sort((a,b)=>a.price-b.price);if(s==='high')items.sort((a,b)=>b.price-a.price);if(s==='new')items.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));$('domainList').innerHTML=items.length?items.map(d=>`<article class="card"><div class="row between"><span class="tag">${tr('معروض للبيع','For sale')}</span><span class="tag">${d.currency||'USD'}</span></div><div class="domain ltr">${esc(d.domain)}</div><div class="price">${money(d.price,d.currency)}</div><p class="muted">${esc(d.description||'')}</p><small>${tr('البائع: ','Seller: ')}${esc(d.seller||'')}</small><div style="margin-top:13px"><button onclick="requestBuy('${d.id}')">${tr('طلب شراء','Request to buy')}</button></div></article>`).join(''):`<div class="box muted">${tr('لا توجد نتائج.','No matching domains found.')}</div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function login(){openModal(tr('تسجيل الدخول التجريبي','Demo sign in'),`<p class="muted">${tr('هذه نسخة تجريبية محلية. لا تستخدم كلمة مرور حقيقية هنا.','Local demo only. Do not use a real password here.')}</p><div class="field"><label>${tr('اسم العرض','Display name')}</label><input id="userName" placeholder="Alex"></div><div class="field"><label>Email</label><input id="userEmail" type="email" placeholder="you@example.com"></div><button id="doLogin">${tr('متابعة','Continue')}</button>`);$('doLogin').onclick=()=>{let name=$('userName').value.trim(),email=$('userEmail').value.trim();if(!name||!email.includes('@'))return msg(tr('أدخل الاسم وبريداً صحيحاً.','Enter a name and valid email.'),true);user={name,email};localStorage.setItem(userKey,JSON.stringify(user));closeModal();updateUser();msg(tr('تم إنشاء جلسة تجريبية على هذا الجهاز.','Demo session created on this device.'));}}
+function updateUser(){try{user=JSON.parse(localStorage.getItem(userKey))}catch{user=null}$('loginBtn').textContent=user?tr('حسابي','My account'):tr('دخول','Sign in');$('dashboard').classList.toggle('hidden',!user)}
+function addForm(){if(!user){login();return}openModal(tr('إضافة دومين','Add a domain'),`<div class="notice">${tr('سيظهر الإعلان بحالة قيد المراجعة في هذه النسخة. لا تضف إلا نطاقاً تملكه.','Your listing will be pending review in this prototype. Only list domains you own.')}</div><div class="field"><label>Domain</label><input id="dName" class="ltr" placeholder="example.com"></div><div class="formgrid"><div class="field"><label>${tr('السعر','Price')}</label><input id="dPrice" type="number" min="1" placeholder="100"></div><div class="field"><label>${tr('العملة','Currency')}</label><select id="dCurrency"><option>USD</option><option>LYD</option></select></div></div><div class="field"><label>${tr('وصف مختصر','Short description')}</label><textarea id="dDesc" rows="3"></textarea></div><button id="saveDomain">${tr('إرسال للمراجعة','Submit for review')}</button>`);$('saveDomain').onclick=()=>{let domain=$('dName').value.trim().toLowerCase(),price=Number($('dPrice').value),desc=$('dDesc').value.trim();if(!/^(?=.{3,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain)||!Number.isFinite(price)||price<=0)return msg(tr('تحقق من اسم الدومين والسعر.','Check the domain name and price.'),true);let arr=getDomains();if(arr.some(d=>d.domain===domain))return msg(tr('هذا الدومين موجود بالفعل.','This domain is already listed.'),true);arr.push({id:'d'+Date.now(),domain,price,currency:$('dCurrency').value,description:desc,status:'pending',seller:user.name,seller_email:user.email,created_at:new Date().toISOString()});saveDomains(arr);closeModal();render();showTab('mine');msg(tr('تم إرسال الدومين للمراجعة. لن يظهر للعامة قبل الموافقة والتحقق.','Submitted for review. It will not appear publicly until approved and verified.'));}}
+function requestBuy(id){let d=getDomains().find(x=>x.id===id);if(!d)return;if(!user){login();return}let arr=JSON.parse(localStorage.getItem(ordersKey)||'[]');arr.push({id:'o'+Date.now(),domain_id:id,domain:d.domain,price:d.price,currency:d.currency,buyer:user.email,status:'inquiry',created_at:new Date().toISOString()});localStorage.setItem(ordersKey,JSON.stringify(arr));msg(tr('تم تسجيل طلب اهتمام تجريبي. لم يتم تحصيل أي مبلغ.','Demo purchase inquiry recorded. No payment was collected.'));showTab('orders');}
+function showTab(tab){if(!user)return;$('dashboard').classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let html='';if(tab==='add'){addForm();return}if(tab==='mine'){let mine=getDomains().filter(d=>d.seller_email===user.email);html=mine.length?mine.map(d=>`<div class="card" style="margin-bottom:9px"><b class="ltr">${esc(d.domain)}</b> · ${money(d.price,d.currency)} <span class="tag">${d.status}</span></div>`).join(''):`<p class="muted">${tr('لم تضف دومينات بعد.','You have not listed any domains yet.')}</p>`}else{let orders=JSON.parse(localStorage.getItem(ordersKey)||'[]').filter(o=>o.buyer===user.email);html=orders.length?orders.map(o=>`<div class="card" style="margin-bottom:9px"><b class="ltr">${esc(o.domain)}</b> · ${money(o.price,o.currency)} <span class="tag">${o.status}</span></div>`).join(''):`<p class="muted">${tr('لا توجد طلبات بعد.','No requests yet.')}</p>`}$('tabContent').innerHTML=html}
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('ds_lang',lang);applyLang();render();if(user)showTab('mine')};
+$('loginBtn').onclick=()=>{if(user){openModal(tr('حسابك','Your account'),`<p>${esc(user.name)}<br>${esc(user.email)}</p><button class="danger" id="logout">${tr('تسجيل الخروج','Sign out')}</button>`);$('logout').onclick=()=>{localStorage.removeItem(userKey);user=null;closeModal();updateUser();}}else login()};
+$('sellBtn').onclick=addForm;$('closeModal').onclick=closeModal;$('searchBtn').onclick=render;$('searchInput').oninput=render;$('sort').onchange=render;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('year').textContent=new Date().getFullYear();
+async function initSupabase(){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return;try{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=()=>{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);msg(tr('تم تحميل إعداد Supabase؛ اربط الجداول والسياسات حسب ملف SQL.','Supabase client loaded; configure tables and policies using schema.sql.'),false)};document.head.appendChild(s)}catch(e){console.warn(e)}}
+applyLang();updateUser();render();initSupabase();
+</script>
+</body></html>
